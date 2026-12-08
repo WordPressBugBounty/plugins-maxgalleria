@@ -3,7 +3,7 @@
 Plugin Name: MaxGalleria
 Plugin URI: https://maxgalleria.com 
 Description: The gallery platform for WordPress.
-Version: 6.5.5
+Version: 6.5.6
 Author: Max Foundry
 Author URI: https://maxfoundry.com
 
@@ -39,7 +39,7 @@ class MaxGalleria {
 	function activate() {
 		update_option(MAXGALLERIA_VERSION_KEY, MAXGALLERIA_VERSION_NUM);
 		
-    $this->copy_template();
+    $this->schedule_template_copy();
     
     $current_user_id = get_current_user_id();     
     $havemeta = get_user_meta( $current_user_id, MAXGALLERIA_REVIEW_NOTICE, true );
@@ -60,6 +60,25 @@ class MaxGalleria {
 				
 	}
 		   
+  public function schedule_template_copy() {
+    // Activation may occur after init and wp_loaded have already run.
+    update_option('maxgalleria_copy_template_pending', 'on');
+  }
+
+  public function maybe_copy_template() {
+    if (get_option('maxgalleria_copy_template_pending', '') !== 'on') {
+      return;
+    }
+
+    // The gallery post type must be available before copy_template() flushes its rules.
+    if (!post_type_exists(MAXGALLERIA_POST_TYPE)) {
+      return;
+    }
+
+    $this->copy_template();
+    delete_option('maxgalleria_copy_template_pending');
+  }
+
   function copy_template() {
         
 		// Copy gallery post type template file to theme directory
@@ -606,7 +625,7 @@ class MaxGalleria {
 	
 	public function set_global_constants() {	
 		define('MAXGALLERIA_VERSION_KEY', 'maxgalleria_version');
-		define('MAXGALLERIA_VERSION_NUM', '6.5.5');
+		define('MAXGALLERIA_VERSION_NUM', '6.5.6');
 		define('MAXGALLERIA_PLUGIN_NAME', trim(dirname(plugin_basename(__FILE__)), '/'));
 		define('MAXGALLERIA_PLUGIN_DIR', WP_PLUGIN_DIR . '/' . MAXGALLERIA_PLUGIN_NAME);
 		define('MAXGALLERIA_PLUGIN_URL', rtrim(plugin_dir_url(__FILE__), '/'));
@@ -701,7 +720,8 @@ class MaxGalleria {
 		add_action('media_buttons', array($this, 'media_button'));
 		add_action('admin_footer', array($this, 'media_button_admin_footer'));
 		add_action('widgets_init', array($this, 'register_widgets'));
-		add_action('after_switch_theme', array($this, 'copy_template'));
+		add_action('after_switch_theme', array($this, 'schedule_template_copy'));
+    add_action('wp_loaded', array($this, 'maybe_copy_template'), 20);
     add_filter('map_meta_cap', array($this, 'map_gallery_image_edit_capabilities'), 10, 4);
     
     if(!defined('ATTACHMENT_QUERY_OFF')) {
