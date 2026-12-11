@@ -3,7 +3,7 @@ Contributors: maxfoundry, AlanP57, arcware, johnbhartley
 Tags: gallery plugin, gallery plugin, best responsive gallery, slick slider
 Requires at least: 3.9
 Tested up to: 7.2
-Stable tag: 6.5.6
+Stable tag: 6.5.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -175,6 +175,9 @@ MaxGalleria works seamlessly with the plugins [Media Library Folders](https://wo
 
 
 == Changelog ==
+= 6.5.7 =
+* Improved handling of custom lightbox tooltips in Image Tiles and Video Tiles.
+
 = 6.5.6 =
 * Tested with Wordpress 7.2
 

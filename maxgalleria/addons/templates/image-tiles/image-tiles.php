@@ -174,10 +174,10 @@ class MaxGalleriaImageTiles {
 		if ($options->get_thumb_click() == 'lightbox' || $options->get_thumb_click() == 'attachment_image_link_lightbox' ) {
       
       $lightbox_script = apply_filters(MAXGALLERIA_FILTER_IMAGE_TILES_LIGHTBOX_SCRIPT, MAXGALLERIA_PLUGIN_URL . '/libs/topbox/js/topbox.js');
-      wp_enqueue_script('maxgalleria-topbox', $lightbox_script, array('jquery'));
+      wp_enqueue_script('maxgalleria-topbox', $lightbox_script, array('jquery'), MAXGALLERIA_VERSION_NUM);
                   									
 			$main_script = apply_filters(MAXGALLERIA_FILTER_IMAGE_TILES_MAIN_SCRIPT, MAXGALLERIA_PLUGIN_URL . '/addons/templates/image-tiles/image-tiles.js');
-			wp_enqueue_script('maxgalleria-image-tiles', $main_script, array('jquery'));
+			wp_enqueue_script('maxgalleria-image-tiles', $main_script, array('jquery'), MAXGALLERIA_VERSION_NUM);
 		}
     
 		if ($options->get_lazy_load_enabled() == 'on') {

@@ -702,19 +702,19 @@ $options = new MaxGalleriaImageTilesOptions();
 			<tr>
 				<td><?php esc_html_e('Close Button Tool Tip Text:', 'maxgalleria') ?></td>
 				<td>
-					<input data-default="<?php echo esc_html($options->lightbox_close_text_default) ?>" type="text" id="<?php echo esc_html($options->lightbox_close_text_default_key) ?>" name="<?php echo esc_html($options->lightbox_close_text_default_key) ?>" value="<?php echo esc_html($options->get_lightbox_close_text_default()) ?>" />
+					<input data-default="<?php echo esc_attr($options->lightbox_close_text_default) ?>" type="text" id="<?php echo esc_attr($options->lightbox_close_text_default_key) ?>" name="<?php echo esc_attr($options->lightbox_close_text_default_key) ?>" value="<?php echo esc_attr($options->get_lightbox_close_text_default()) ?>" />
 				</td>
 			</tr>      
 			<tr>
 				<td><?php esc_html_e('Next Button Tool Tip Text:', 'maxgalleria') ?></td>
 				<td>
-					<input data-default="<?php echo esc_html($options->lightbox_next_text_default) ?>" type="text" id="<?php echo esc_html($options->lightbox_next_text_default_key) ?>" name="<?php echo esc_html($options->lightbox_next_text_default_key) ?>" value="<?php echo esc_html($options->get_lightbox_next_text_default()) ?>" />
+					<input data-default="<?php echo esc_attr($options->lightbox_next_text_default) ?>" type="text" id="<?php echo esc_attr($options->lightbox_next_text_default_key) ?>" name="<?php echo esc_attr($options->lightbox_next_text_default_key) ?>" value="<?php echo esc_attr($options->get_lightbox_next_text_default()) ?>" />
 				</td>
 			</tr>
 			<tr>
 				<td><?php esc_html_e('Previous Button Tool Tip Text:', 'maxgalleria') ?></td>
 				<td>
-					<input data-default="<?php echo esc_html($options->lightbox_prev_text_default) ?>" type="text" id="<?php echo esc_html($options->lightbox_prev_text_default_key) ?>" name="<?php echo esc_html($options->lightbox_prev_text_default_key) ?>" value="<?php echo esc_html($options->get_lightbox_prev_text_default()) ?>" />
+					<input data-default="<?php echo esc_attr($options->lightbox_prev_text_default) ?>" type="text" id="<?php echo esc_attr($options->lightbox_prev_text_default_key) ?>" name="<?php echo esc_attr($options->lightbox_prev_text_default_key) ?>" value="<?php echo esc_attr($options->get_lightbox_prev_text_default()) ?>" />
 				</td>
 			</tr>
 			<tr>

@@ -7,9 +7,9 @@ jQuery(document).ready(function() {
 		var mg_video_kb_nav = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-kb-nav").html();
 		var mg_video_img_click_close = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-img-click-close").html();
 		var mg_video_ol_click_close = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-ol-click-close").html();    
-		var mg_video_close_tip_text = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-close-tip-text").html();        
-		var mg_video_next_tip_text = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-next-tip-text").html();        
-		var mg_video_prev_tip_text = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-prev-tip-text").html();        
+		var mg_video_close_tip_text = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-close-tip-text").text();
+		var mg_video_next_tip_text = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-next-tip-text").text();
+		var mg_video_prev_tip_text = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-prev-tip-text").text();
 		var mg_video_error_tip_text = jQuery("#maxgallery-" + gallery_id + " span.hidden-video-tiles-lightbox-error-tip-text").html();        
     
     

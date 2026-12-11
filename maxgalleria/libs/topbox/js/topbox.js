@@ -977,8 +977,11 @@ jQuery(document).ready(function() {
         'class': 'topbox_title_wrap'
       });
       // Why are we using links here and not buttons? Links permit tab / keybaord focus better
-      var nav = jQuery('<a href="#" class="topbox_nav topbox_prev" tabindex="2" title="' + this.options.previousToolTip + '"></a><a href="#" class="topbox_nav topbox_next" tabindex="3" title="' + this.options.nextToolTip + '"></a>');
-      var close = jQuery('<a href="#" class="topbox_close" tabindex="1" title="' + this.options.closeToolTip + '"></a>');
+      var nav = jQuery('<a href="#" class="topbox_nav topbox_prev" tabindex="2"></a><a href="#" class="topbox_nav topbox_next" tabindex="3"></a>');
+      nav.filter('.topbox_prev').attr('title', this.options.previousToolTip);
+      nav.filter('.topbox_next').attr('title', this.options.nextToolTip);
+      var close = jQuery('<a href="#" class="topbox_close" tabindex="1"></a>')
+        .attr('title', this.options.closeToolTip);
 
       overlay.append(fill);
       wrap.append(content);

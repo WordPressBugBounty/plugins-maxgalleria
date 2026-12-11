@@ -165,10 +165,10 @@ class MaxGalleriaVideoTiles {
 		if ($options->get_thumb_click() == 'lightbox') {
       
       $lightbox_script = apply_filters(MAXGALLERIA_FILTER_IMAGE_TILES_LIGHTBOX_SCRIPT, MAXGALLERIA_PLUGIN_URL . '/libs/topbox/js/topbox.js');
-      wp_enqueue_script('maxgalleria-topbox', $lightbox_script, array('jquery'));
+      wp_enqueue_script('maxgalleria-topbox', $lightbox_script, array('jquery'), MAXGALLERIA_VERSION_NUM);
       			
 			$main_script = apply_filters(MAXGALLERIA_FILTER_VIDEO_TILES_MAIN_SCRIPT, MAXGALLERIA_PLUGIN_URL . '/addons/templates/video-tiles/video-tiles.js');
-			wp_enqueue_script('maxgalleria-video-tiles', $main_script, array('jquery'));
+			wp_enqueue_script('maxgalleria-video-tiles', $main_script, array('jquery'), MAXGALLERIA_VERSION_NUM);
 		}
 		
 		// Check to load custom scripts

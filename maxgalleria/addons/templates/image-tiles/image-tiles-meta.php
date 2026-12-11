@@ -675,7 +675,7 @@ $options = new MaxGalleriaImageTilesOptions($post->ID);
           if(empty($default_text))
             $default_text = $options->lightbox_close_text_default;     
         ?>
-				<input type="text" id="<?php echo esc_html($options->lightbox_close_text_key) ?>" name="<?php echo esc_html($options->lightbox_close_text_key) ?>" value="<?php echo esc_html($default_text) ?>" />
+				<input type="text" id="<?php echo esc_attr($options->lightbox_close_text_key) ?>" name="<?php echo esc_attr($options->lightbox_close_text_key) ?>" value="<?php echo esc_attr($default_text) ?>" />
 			</td>
 		</tr>
 		<tr>
@@ -688,7 +688,7 @@ $options = new MaxGalleriaImageTilesOptions($post->ID);
           if(empty($default_text))
             $default_text = $options->lightbox_next_text_default;     
         ?>
-				<input type="text" id="<?php echo esc_html($options->lightbox_next_text_key) ?>" name="<?php echo esc_html($options->lightbox_next_text_key) ?>" value="<?php echo esc_html($default_text) ?>" />
+				<input type="text" id="<?php echo esc_attr($options->lightbox_next_text_key) ?>" name="<?php echo esc_attr($options->lightbox_next_text_key) ?>" value="<?php echo esc_attr($default_text) ?>" />
 			</td>
 		</tr>
 		<tr>
@@ -701,7 +701,7 @@ $options = new MaxGalleriaImageTilesOptions($post->ID);
           if(empty($default_text))
             $default_text = $options->lightbox_prev_text_default;     
         ?>
-				<input type="text" id="<?php echo esc_html($options->lightbox_prev_text_key) ?>" name="<?php echo esc_html($options->lightbox_prev_text_key) ?>" value="<?php echo esc_html($default_text) ?>" />
+				<input type="text" id="<?php echo esc_attr($options->lightbox_prev_text_key) ?>" name="<?php echo esc_attr($options->lightbox_prev_text_key) ?>" value="<?php echo esc_attr($default_text) ?>" />
 			</td>
 		</tr>
 		<tr>
